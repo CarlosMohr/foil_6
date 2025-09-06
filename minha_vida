@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Linha do Tempo</title>
+    <style>
+        /* Estilos gerais */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        /* BLOCO: header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header__title {
+            font-size: 2.5em;
+            color: #4a90e2;
+            margin-bottom: 10px;
+        }
+        .header__subtitle {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        /* BLOCO: timeline */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 2px;
+            height: 100%;
+            background-color: #d4e3f7;
+        }
+
+        /* ELEMENTOS do Bloco 'timeline' */
+        .timeline__item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .timeline__item::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            background-color: #4a90e2;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline__content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline__title {
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #d4e3f7;
+            padding-bottom: 10px;
+            color: #333;
+        }
+        
+        .timeline__title-age {
+            color: #4a90e2;
+        }
+
+        /* NOVA ESTRUTURA DE LISTA PARA OS EVENTOS */
+        .timeline__events-list {
+            list-style: none; /* Remove os marcadores padrão */
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .timeline__event-item {
+            position: relative;
+            padding-left: 20px; /* Espaço para o marcador customizado */
+            line-height: 1.6;
+            margin-bottom: 12px; /* Espaçamento entre os tópicos */
+        }
+
+        .timeline__event-item::before {
+            content: '•'; /* Marcador de círculo */
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #4a90e2; /* Cor azul do marcador */
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .timeline__event-item b {
+            color: #333;
+        }
+
+        /* BLOCO: footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+        }
+        .footer__text {
+            font-size: 0.9em;
+            color: #888;
+        }
+        
+        /* Layout responsivo */
+        @media (max-width: 768px) {
+            .timeline {
+                padding-left: 30px;
+            }
+            .timeline::before {
+                left: 10px;
+            }
+            .timeline__item::before {
+                left: 0;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title">A Minha Linha do Tempo</h1>
+            <p class="header__subtitle">Uma jornada pelas fases mais importantes da minha vida.</p>
+        </header>
+
+        <main class="timeline">
+            <div class="timeline__item">
+                <div class="timeline__content">
+                    <h2 class="timeline__title">periodo de 2003 a 2008<br><span class="timeline__title-age">DE 0 a 5 anos</span></h2>
+                    <ul class="timeline__events-list">
+                        <li class="timeline__event-item"><b>2003:</b> Nasci em 20 de junho.</li>
+                        <li class="timeline__event-item"><b>2005:</b> Fui atacado por marimbondos, uma lição que não esqueci!</li>
+                        <li class="timeline__event-item"><b>2008:</b> Lembro de ir à igreja com a família e sempre tomar sorvete depois da missa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline__item">
+                <div class="timeline__content">
+                    <h2 class="timeline__title">periodo de 2009 a 2012<br><span class="timeline__title-age">DE 6 a 9 anos</span></h2>
+                    <ul class="timeline__events-list">
+                        <li class="timeline__event-item"><b>2009:</b> Aprendi a ler, escrever e tive meu primeiro contato com um celular.</li>
+                        <li class="timeline__event-item"><b>2009:</b> Meu irmão trouxe um videogame Dynavision para casa, uma grande novidade.</li>
+                        <li class="timeline__event-item"><b>2010:</b> Comecei a vida escolar e assisti aos jogos da Copa do Mundo na escola.</li>
+                        <li class="timeline__event-item"><b>2011:</b> Mudei com minha família do interior para a cidade.</li>
+                        <li class="timeline__event-item"><b>2012:</b> Fui marcado por uma derrota dolorida para meu irmão no Bomba Patch (Barcelona vs Paraná).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline__item">
+                <div class="timeline__content">
+                    <h2 class="timeline__title">periodo de 2013 a 2015<br><span class="timeline__title-age">DE 10 a 12 anos</span></h2>
+                    <ul class="timeline__events-list">
+                        <li class="timeline__event-item"><b>2013:</b> Fiz minha primeira viagem sem meus pais, para a casa de primos em Arroio do Tigre.</li>
+                        <li class="timeline__event-item"><b>2013:</b> Vibrei com uma noite de Libertadores do Grêmio e ganhei acesso à internet a cabo.</li>
+                        <li class="timeline__event-item"><b>2014:</b> Viajei para Santa Catarina e Paraná, conhecendo a praia pela primeira vez.</li>
+                        <li class="timeline__event-item"><b>2014:</b> Ganhei um concurso de venda de rifas na escola e fiz minha catequese e crisma.</li>
+                        <li class="timeline__event-item"><b>2015:</b> Passava a maior parte do tempo jogando Pro Evolution Soccer 2012.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline__item">
+                <div class="timeline__content">
+                    <h2 class="timeline__title">periodo de 2016 a 2019<br><span class="timeline__title-age">DE 13 a 16 anos</span></h2>
+                    <ul class="timeline__events-list">
+                        <li class="timeline__event-item"><b>2016:</b> Comemorei o primeiro título do Grêmio que lembro, mas também quebrei o pulso jogando futsal.</li>
+                        <li class="timeline__event-item"><b>2016:</b> Ganhei uma medalha na OBMEP, comprei minha primeira camisa de futebol (da Chapecoense) e fui membro fundador da cooperativa escolar.</li>
+                        <li class="timeline__event-item"><b>2017:</b> Veio o Tri da Libertadores! A cooperativa me proporcionou algumas viagens.</li>
+                        <li class="timeline__event-item"><b>2018:</b> Comecei a ter mais responsabilidades, ajudando meu pai a vender verduras e na colheita de fumo.</li>
+                        <li class="timeline__event-item"><b>2019:</b> Concluí o Ensino Fundamental e comecei o Ensino Médio em uma escola nova.</li>
+                        <li class="timeline__event-item"><b>2020:</b> Tive minha primeira experiência com empreendedorismo, revendendo camisas de futebol.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline__item">
+                <div class="timeline__content">
+                    <h2 class="timeline__title">periodo de 2021 a Atualmente<br><span class="timeline__title-age">DE 18 anos até o momento</span></h2>
+                    <ul class="timeline__events-list">
+                        <li class="timeline__event-item"><b>2021:</b> Concluí o Ensino Médio em meio à pandemia e, em junho, sofri um acidente de bike e desloquei o braço.</li>
+                        <li class="timeline__event-item"><b>2022:</b> Mudei para o Recanto Maestro, iniciei a faculdade e comecei a trabalhar em uma vinícola.</li>
+                        <li class="timeline__event-item"><b>2023:</b> Realizei o sonho de ir à Arena do Grêmio pela primeira vez e participei da Wine South America.</li>
+                        <li class="timeline__event-item"><b>2024:</b> Fiz uma viagem para Minas Gerais e mudei para os blocos privados.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p class="footer__text">Página criada com carinho por [Seu Nome Aqui] &copy; 2025</p>
+    </footer>
+
+</body>
+</html>
